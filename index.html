@@ -1,0 +1,457 @@
+# Layers of İzmir — GitHub Pages Ready App
+
+Eğer doküman boş görünüyorsa aşağı kaydır. Kod bloğu aşağıda tam şekilde yer alıyor.
+
+Aşağıdaki kodu direkt `index.html` dosyası olarak kaydedip GitHub repository’nin içine atabilirsin. Daha sonra GitHub Pages açınca uygulama çalışacaktır.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Layers of İzmir</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f8f5f0;
+    color:#0d2b3a;
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#5a7280;
+    font-size:1.1rem;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+.question{
+    margin-bottom:25px;
+}
+
+.question h3{
+    margin-bottom:15px;
+    font-size:1.1rem;
+}
+
+select{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #c8d2d8;
+    background:#fdfdfd;
+    font-size:1rem;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:16px;
+    background:#0d2b3a;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#16455d;
+}
+
+.result{
+    display:none;
+    margin-top:40px;
+    background:#0d2b3a;
+    color:white;
+    padding:35px;
+    border-radius:25px;
+    animation:fadeIn 0.5s ease;
+}
+
+.result h2{
+    margin-bottom:15px;
+    font-size:2rem;
+}
+
+.result p{
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+.result ul{
+    margin-left:20px;
+    margin-bottom:20px;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:50px;
+    background:#f4b860;
+    color:#0d2b3a;
+    margin-right:8px;
+    margin-top:8px;
+    font-weight:bold;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+footer{
+    text-align:center;
+    margin-top:50px;
+    color:#6a7f8a;
+    font-size:0.9rem;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:2.2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Layers of İzmir</h1>
+    <p>Find the version of İzmir that fits you.</p>
+</header>
+
+<div class="card">
+
+<div class="question">
+<h3>1. What are you looking for today?</h3>
+<select id="goal">
+<option>Relaxation</option>
+<option>Cultural Discovery</option>
+<option>Nightlife</option>
+<option>Food Exploration</option>
+<option>Artistic Inspiration</option>
+</select>
+</div>
+
+<div class="question">
+<h3>2. What atmosphere fits your mood?</h3>
+<select id="atmosphere">
+<option>Coastal</option>
+<option>Nostalgic</option>
+<option>Energetic</option>
+<option>Quiet</option>
+<option>Hidden / Underground</option>
+</select>
+</div>
+
+<div class="question">
+<h3>3. How much energy do you have?</h3>
+<select id="energy">
+<option>Very Tired</option>
+<option>Balanced</option>
+<option>Energetic</option>
+</select>
+</div>
+
+<div class="question">
+<h3>4. What matters most to you today?</h3>
+<select id="interest">
+<option>Views & Scenery</option>
+<option>Local Culture</option>
+<option>Food</option>
+<option>Photography</option>
+<option>Architecture</option>
+</select>
+</div>
+
+<div class="question">
+<h3>5. How much time do you have?</h3>
+<select id="timeAvailable">
+<option>Less than 1 hour</option>
+<option>1–3 hours</option>
+<option>Half Day</option>
+</select>
+</div>
+
+<div class="question">
+<h3>6. Who are you exploring with?</h3>
+<select id="social">
+<option>Alone</option>
+<option>Friends</option>
+<option>Partner</option>
+</select>
+</div>
+
+<div class="question">
+<h3>7. What is your budget today?</h3>
+<select id="budget">
+<option>Very Low</option>
+<option>Medium</option>
+<option>Flexible</option>
+</select>
+</div>
+
+<div class="question">
+<h3>8. Transportation preference?</h3>
+<select id="transport">
+<option>Walking Only</option>
+<option>Ferry + Walking</option>
+<option>Public Transport</option>
+<option>Anywhere</option>
+</select>
+</div>
+
+<div class="question">
+<h3>9. What time are you exploring?</h3>
+<select id="daytime">
+<option>Morning</option>
+<option>Sunset</option>
+<option>Night</option>
+</select>
+</div>
+
+<div class="question">
+<h3>10. What type of experience do you prefer?</h3>
+<select id="style">
+<option>Authentic Local Experience</option>
+<option>Aesthetic & Instagrammable</option>
+<option>Calm & Minimal</option>
+<option>Popular & Social</option>
+</select>
+</div>
+
+<button onclick="generateRecommendation()">Discover My İzmir</button>
+
+</div>
+
+<div class="result" id="resultCard">
+<h2 id="resultTitle"></h2>
+<p id="resultDescription"></p>
+<div id="resultTags"></div>
+</div>
+
+<footer>
+Layers of İzmir — Recommendation System Project
+</footer>
+
+</div>
+
+<script>
+function generateRecommendation(){
+
+const goal = document.getElementById('goal').value;
+const atmosphere = document.getElementById('atmosphere').value;
+const energy = document.getElementById('energy').value;
+const interest = document.getElementById('interest').value;
+const timeAvailable = document.getElementById('timeAvailable').value;
+const social = document.getElementById('social').value;
+const budget = document.getElementById('budget').value;
+const transport = document.getElementById('transport').value;
+const daytime = document.getElementById('daytime').value;
+const style = document.getElementById('style').value;
+
+let title = "";
+let description = "";
+let tags = [];
+
+if(
+    goal === "Relaxation" &&
+    atmosphere === "Coastal" &&
+    energy === "Very Tired" &&
+    interest === "Views & Scenery" &&
+    transport === "Ferry + Walking" &&
+    daytime === "Sunset"
+){
+    title = "🌅 Slow Coastal İzmir";
+    description = "A calm seaside experience focused on ferry rides, sunset views, and İzmir’s slow coastal rhythm.";
+    tags = ["Bostanlı", "Karşıyaka", "Sunset Walk", "Seaside Coffee"];
+}
+
+else if(
+    goal === "Cultural Discovery" &&
+    atmosphere === "Nostalgic" &&
+    interest === "Local Culture" &&
+    style === "Authentic Local Experience"
+){
+    title = "🏛 Hidden Historical İzmir";
+    description = "Explore the historical layers of İzmir through hidden streets, local culture, and authentic urban experiences.";
+    tags = ["Kemeraltı", "Konak", "Historical Passages", "Local Shops"];
+}
+
+else if(
+    goal === "Nightlife" &&
+    atmosphere === "Energetic" &&
+    energy === "Energetic" &&
+    social === "Friends" &&
+    daytime === "Night"
+){
+    title = "🌃 Social Night İzmir";
+    description = "A high-energy social route filled with nightlife, music, and late-night city energy.";
+    tags = ["Alsancak", "Kordon", "Bars", "Live Music"];
+}
+
+else if(
+    goal === "Food Exploration" &&
+    interest === "Food" &&
+    budget !== "Very Low"
+){
+    title = "🍴 Food Explorer Route";
+    description = "A food-focused journey through İzmir’s street food, bakeries, cafés, and local tastes.";
+    tags = ["Boyoz", "Kumru", "Dessert Cafés", "Street Food"];
+}
+
+else if(
+    goal === "Artistic Inspiration" &&
+    atmosphere === "Hidden / Underground" &&
+    interest === "Architecture"
+){
+    title = "🎨 Artistic İzmir Experience";
+    description = "A visually inspiring route through hidden streets, architecture, and creative spaces.";
+    tags = ["Architecture", "Photography", "Hidden Cafés", "Art Streets"];
+}
+
+else if(
+    atmosphere === "Quiet" &&
+    energy === "Very Tired" &&
+    social === "Alone" &&
+    style === "Calm & Minimal"
+){
+    title = "☕ Quiet Local İzmir";
+    description = "A peaceful and minimal local experience away from crowds and city noise.";
+    tags = ["Reading", "Quiet Walk", "Minimal Cafés", "Calm Areas"];
+}
+
+else if(
+    timeAvailable === "Less than 1 hour" &&
+    goal === "Relaxation"
+){
+    title = "⏳ Quick Escape Route";
+    description = "A short but refreshing İzmir experience for limited free time.";
+    tags = ["Quick Coffee", "Short Walk", "Relaxation"];
+}
+
+else if(
+    interest === "Photography" &&
+    style === "Aesthetic & Instagrammable"
+){
+    title = "📸 Aesthetic İzmir Route";
+    description = "A visually focused route full of photogenic cafés, streets, and coastal scenery.";
+    tags = ["Sunset Photos", "Street Photography", "Scenic Spots"];
+}
+
+else if(
+    social === "Partner" &&
+    atmosphere === "Coastal" &&
+    daytime === "Sunset"
+){
+    title = "❤️ Romantic Coastal İzmir";
+    description = "A romantic seaside route designed for couples and sunset lovers.";
+    tags = ["Dinner by the Sea", "Sunset Walk", "Ferry Ride"];
+}
+
+else if(
+    goal === "Relaxation" &&
+    energy === "Balanced" &&
+    timeAvailable === "Half Day" &&
+    transport === "Walking Only"
+){
+    title = "🌿 Slow Living İzmir";
+    description = "A slower urban experience focused on enjoying İzmir without rushing.";
+    tags = ["Slow Cafés", "Local Bakeries", "Walking Exploration"];
+}
+
+else{
+    title = "✨ Flexible İzmir Discovery";
+    description = "A balanced and flexible city experience tailored to your general preferences.";
+    tags = ["Explore Freely", "Local Streets", "Coastal Stops"];
+}
+
+const resultCard = document.getElementById('resultCard');
+const resultTitle = document.getElementById('resultTitle');
+const resultDescription = document.getElementById('resultDescription');
+const resultTags = document.getElementById('resultTags');
+
+resultTitle.innerText = title;
+resultDescription.innerText = description;
+
+resultTags.innerHTML = "";
+
+for(let tag of tags){
+    resultTags.innerHTML += `<span class="tag">${tag}</span>`;
+}
+
+resultCard.style.display = 'block';
+
+window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: 'smooth'
+});
+}
+</script>
+
+</body>
+</html>
+```
+
+## GitHub Pages Açma
+
+1. GitHub’da yeni repository oluştur.
+2. İsmi örnek:
+   `layers-of-izmir`
+3. İçine sadece:
+
+* `index.html`
+  dosyasını yükle.
+
+4. Repository → Settings → Pages
+5. Branch: `main`
+6. Save.
+7. Link oluşacak:
+   `https://username.github.io/layers-of-izmir/`
+
+Bu linki ödevde teslim edeceksin.
